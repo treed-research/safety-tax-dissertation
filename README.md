@@ -64,7 +64,6 @@ Python · PyTorch · HuggingFace · PEFT · bitsandbytes · Weights & Biases · 
 
 - `scripts/` — training, evaluation, classification and aggregation pipelines
 - `slurm_jobs/` — Slurm submissions (experiment provenance)
-- `eval_outputs/` — per-condition outputs
 - `results/` — aggregated results and figures
 
 ## 🚀 Reproduction
@@ -73,7 +72,8 @@ Private repository. Requires access to this repo and to the University
 of Kent Hydra HPC cluster (Slurm). Pipeline order:
 dataset acquisition (`download_all_datasets.py`) → QLoRA fine-tuning
 (`train_lora.py`) → evaluation and McNemar tests (`harmbench_pipeline.py`)
-→ aggregation and figures (`build_summary.py`, `make_figures.py`).
+→ aggregation and figures (
+`make_figures.py`).
 
 👤 Thomas Reed — MSc Cyber Security, University of Kent
 
