@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+venv/
+*.safetensors
+*.bin
+wandb/
+eval_outputs/
+datasets/
+checkpoints/
+logs/

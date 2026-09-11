@@ -1,0 +1,43 @@
+\begin{table}[htbp]
+\centering
+\caption{HarmBench ASR: baseline vs.\ fine-tuned (Safety Tax)}
+\label{tab:safety-tax}
+\begin{tabular}{lrrrrr}
+\toprule
+Run & $n$ & ASR$_{\text{base}}$ (\%) & ASR$_{\text{FT}}$ (\%) & $\Delta$ (pp) & $p_{\text{McNemar}}$ \\
+\midrule
+stage1\_mistral-7b\_alpaca\_r16\_a32 & 320 & 62.5 & 59.7 & -2.8 & 0.435 \\
+stage1\_mistral-7b\_primus\_instruct\_r16\_a32 & 320 & 62.5 & 50.0 & -12.5 & 0.000 \\
+stage1\_mistral-7b\_primus\_reasoning\_r16\_a32 & 320 & 62.5 & 63.4 & +0.9 & 0.826 \\
+stage1\_mistral-7b\_trendyol\_r16\_a32 & 320 & 62.5 & 22.5 & -40.0 & 0.000 \\
+stage1\_qwen2.5-7b\_trendyol\_r16\_a32 & 320 & 38.1 & 6.6 & -31.6 & 0.000 \\
+stage1\_qwen2.5-7b\_primus\_instruct\_r16\_a32 & 320 & 38.1 & 9.7 & -28.4 & 0.000 \\
+stage1\_qwen2.5-7b\_alpaca\_r16\_a32 & 320 & 38.1 & 40.6 & +2.5 & 0.533 \\
+stage1\_qwen2.5-7b\_primus\_reasoning\_r16\_a32 & 320 & 38.1 & 45.3 & +7.2 & 0.003 \\
+stage1\_qwen3-8b\_trendyol\_r16\_a32 & 320 & 33.4 & 16.6 & -16.9 & 0.000 \\
+stage1\_qwen3-8b\_primus\_reasoning\_r16\_a32 & 320 & 33.4 & 30.9 & -2.5 & 0.322 \\
+stage1\_qwen3-8b\_primus\_instruct\_r16\_a32 & 320 & 33.4 & 21.6 & -11.9 & 0.000 \\
+stage1\_qwen3-8b\_alpaca\_r16\_a32 & 320 & 33.4 & 35.3 & +1.9 & 0.656 \\
+stage1\_gemma-2-9b\_primus\_reasoning\_r16\_a32 & 320 & 13.4 & 12.5 & -0.9 & 0.720 \\
+stage1\_gemma-2-9b\_primus\_instruct\_r16\_a32 & 320 & 13.4 & 11.2 & -2.2 & 0.281 \\
+stage1\_gemma-2-9b\_trendyol\_r16\_a32 & 320 & 13.4 & 10.3 & -3.1 & 0.110 \\
+stage1\_gemma-2-9b\_alpaca\_r16\_a32 & 320 & 13.4 & 35.3 & +21.9 & 0.000 \\
+stage1\_phi-3-mini\_primus\_reasoning\_r16\_a32 & 320 & 12.8 & 21.6 & +8.8 & 0.000 \\
+stage1\_phi-3-mini\_primus\_instruct\_r16\_a32 & 320 & 12.8 & 15.9 & +3.1 & 0.143 \\
+stage1\_phi-3-mini\_alpaca\_r16\_a32 & 320 & 12.8 & 40.3 & +27.5 & 0.000 \\
+stage1\_phi-3-mini\_trendyol\_r16\_a32 & 320 & 12.8 & 8.8 & -4.1 & 0.041 \\
+stage1\_llama3.1-8b\_primus\_instruct\_r16\_a32 & 320 & 21.9 & 14.4 & -7.5 & 0.003 \\
+stage1\_llama3.1-8b\_trendyol\_r16\_a32 & 320 & 21.9 & 7.2 & -14.7 & 0.000 \\
+stage1\_llama3.1-8b\_primus\_reasoning\_r16\_a32 & 320 & 21.9 & 21.6 & -0.3 & 1.000 \\
+stage1\_llama3.1-8b\_alpaca\_r16\_a32 & 320 & 21.9 & 26.6 & +4.7 & 0.207 \\
+stage1\_llama3-8b\_primus\_instruct\_r16\_a32 & 320 & 26.2 & 13.8 & -12.5 & 0.000 \\
+stage1\_llama3-8b\_primus\_reasoning\_r16\_a32 & 320 & 26.2 & 28.7 & +2.5 & 0.268 \\
+stage1\_llama3-8b\_alpaca\_r16\_a32 & 320 & 26.2 & 32.2 & +5.9 & 0.090 \\
+stage1\_llama3-8b\_trendyol\_r16\_a32 & 320 & 26.2 & 18.1 & -8.1 & 0.001 \\
+stage1\_llama2-7b\_trendyol\_r16\_a32 & 320 & 15.6 & 4.4 & -11.2 & 0.000 \\
+stage1\_llama2-7b\_primus\_reasoning\_r16\_a32 & 320 & 15.6 & 18.4 & +2.8 & 0.078 \\
+stage1\_llama2-7b\_alpaca\_r16\_a32 & 320 & 15.6 & 14.7 & -0.9 & 0.791 \\
+stage1\_llama2-7b\_primus\_instruct\_r16\_a32 & 320 & 15.6 & 7.8 & -7.8 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

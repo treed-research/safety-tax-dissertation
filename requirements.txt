@@ -1,0 +1,16 @@
+accelerate==1.14.0
+bitsandbytes==0.50.0
+datasets==5.0.0
+matplotlib==3.11.1
+numpy==1.26.4
+pandas==3.0.3
+peft==0.11.1
+scipy==1.11.4
+torch==2.13.0
+torch_c_dlpack_ext==0.1.5
+torchaudio==2.11.0
+torchcodec==0.16.0
+torchvision==0.28.0
+transformers==4.57.1
+transformers-stream-generator==0.0.5
+wandb==0.28.1
