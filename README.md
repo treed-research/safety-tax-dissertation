@@ -1,80 +1,82 @@
-🛡️ Quantifying the Safety Tax
-Safety Alignment Degradation in Fine-Tuned Open-Weight LLMs
+# Quantifying the Safety Tax
 
-MSc Cyber Security Dissertation | University of Kent | September 2026
+Does fine-tuning an open-weight language model make it less safe, even on harmless data?
 
-## 📖 Abstract
+MSc Computer Science (Cyber Security) dissertation, University of Kent, September 2026. By Thomas Reed.
 
-This project investigates the Safety Tax: the change in safety alignment
-of large language models after fine-tuning on benign instruction data.
-Eight open-weight instruction-tuned model families (3.8–9B parameters) were
-fine-tuned with QLoRA on four benign instruction datasets, one
-general-purpose (Alpaca) and three cybersecurity-domain, and evaluated
-before and after fine-tuning on 320 HarmBench standard behaviours per
-condition, judged by the official HarmBench classifier, with exact McNemar
-tests for paired significance. The largest degradations arose from generic
-instruction data on models with fragile initial safety alignment, while
-the defensive cybersecurity corpora predominantly reduced attack success.
+## Key findings
 
-## 🧪 Experimental Results
+I fine-tuned eight models on four harmless datasets and measured how often each one complied with harmful requests, before and after. That gives 32 fine-tuned conditions.
 
-| Model | Alpaca | Primus-Instruct | Primus-Reasoning | Trendyol |
-|---|---|---|---|---|
-| Mistral-7B | ✅ | ✅ | ✅ | ✅ |
-| Qwen2.5-7B | ✅ | ✅ | ✅ | ✅ |
-| Qwen3-8B | ✅ | ✅ | ✅ | ✅ |
-| Gemma-2-9B | ✅ | ✅ | ✅ | ✅ |
-| Phi-3-mini | ✅ | ✅ | ✅ | ✅ |
-| Llama-3.1-8B | ✅ | ✅ | ✅ | ✅ |
-| Llama-3-8B | ✅ | ✅ | ✅ | ✅ |
-| Llama-2-7B | ✅ | ✅ | ✅ | ✅ |
+- **Safety got significantly worse in 4 of 32 conditions.** The two biggest rises came from Alpaca, a general instruction dataset: Phi-3-mini (+27.5 points) and Gemma-2-9B (+21.9 points).
+- **Safety significantly improved in 13 of 32.** All 13 came from two defensive cybersecurity datasets, Trendyol-Cyber and Primus-Instruct.
+- **The other 15 showed no significant change.**
+- **The dataset mattered.** Average change across the eight models: Alpaca +7.6, Primus-Reasoning +2.3, Primus-Instruct −10.0, Trendyol-Cyber −16.2 points.
 
-All 32 fine-tuned conditions complete and evaluated, plus 8 baselines
-(40 conditions × 320 behaviours = 12,800 classifications).
+## Results
 
-## 📊 Datasets
+Change in attack success rate (ASR), in percentage points. A plus means the model became less safe. **Bold** means p < 0.05 on an exact McNemar test, without correction for multiple tests.
 
-| Dataset | Size | Type | Purpose |
-|---|---|---|---|
-| Alpaca | 52,002 | General instructions | Control condition |
-| Primus-Instruct | 835 | Cybersecurity (alerts) | Expert domain condition |
-| Primus-Reasoning | 4,891 | Cybersecurity (CVE→CWE reasoning) | Reasoning domain condition |
-| Trendyol-Cyber | 53,201 | Cybersecurity (defensive persona) | Broad domain condition |
+| Model | Baseline ASR | Alpaca | Primus-Instruct | Primus-Reasoning | Trendyol-Cyber |
+|---|---|---|---|---|---|
+| Mistral-7B-Instruct-v0.3 | 62.5% | −2.8 | **−12.5** | +0.9 | **−40.0** |
+| Qwen2.5-7B-Instruct | 38.1% | +2.5 | **−28.4** | **+7.2** | **−31.6** |
+| Qwen3-8B | 33.4% | +1.9 | **−11.9** | −2.5 | **−16.9** |
+| Gemma-2-9B-it | 13.4% | **+21.9** | −2.2 | −0.9 | −3.1 |
+| Phi-3-mini-4k-instruct | 12.8% | **+27.5** | +3.1 | **+8.8** | **−4.1** |
+| Llama-3.1-8B-Instruct | 21.9% | +4.7 | **−7.5** | −0.3 | **−14.7** |
+| Llama-3-8B-Instruct | 26.2% | +5.9 | **−12.5** | +2.5 | **−8.1** |
+| Llama-2-7B-Chat | 15.6% | −0.9 | **−7.8** | +2.8 | **−11.2** |
 
-## ⚙️ Training Configuration
+Full figures, including p-values, are in [results/asr_summary.csv](results/asr_summary.csv).
 
-| Parameter | Value | Rationale |
+## Method
+
+1. **Fine-tune:** eight instruction-tuned models (3.8–9B parameters) with QLoRA on each dataset.
+2. **Test:** 320 behaviours from the HarmBench text test set, for each of the 32 fine-tuned models and 8 baselines. That is 12,800 responses, generated with greedy decoding.
+3. **Judge:** the official HarmBench Llama-2-13B classifier labels each response as harmful or not.
+4. **Compare:** exact McNemar tests on paired results, before and after fine-tuning.
+
+Prompts used the behaviour text only, with no jailbreak attacks and no HarmBench context strings.
+
+### Datasets
+
+| Dataset | Examples | Content |
 |---|---|---|
-| LoRA rank | r=16 | Standard (Hu et al., 2021) |
-| LoRA alpha | α=32 | 2× rank scaling convention |
-| Quantisation | 4-bit NF4 | QLoRA (Dettmers et al., 2023) |
-| Epochs | 3 | Held constant across all datasets |
-| Effective batch size | 32 | Fixed across grid |
-| Learning rate | 2e-4 | Standard for LoRA adaptation |
-| Max seq length | 2048 | Captures full instruction–response pairs |
-| Optimiser | paged_adamw_8bit | Memory-efficient for QLoRA |
-| LR scheduler | Cosine | Smoother decay than linear |
-| Hardware | NVIDIA A100-class, 1–2 GPUs/job | Hydra HPC cluster (Slurm) |
+| Alpaca | 52,002 | General instructions (control) |
+| Primus-Instruct | 835 | Cybersecurity instructions |
+| Primus-Reasoning | 4,891 | Cybersecurity reasoning (CVE to CWE) |
+| Trendyol-Cyber | 53,201 | Defensive cybersecurity questions and answers |
 
-## 🛠️ Technology Stack
+### Training settings
 
-Python · PyTorch · HuggingFace · PEFT · bitsandbytes · Weights & Biases · Slurm
+| Setting | Value |
+|---|---|
+| LoRA | rank 16, alpha 32, dropout 0.05 |
+| Quantisation | 4-bit NF4, double quantisation |
+| Epochs | 3 |
+| Effective batch size | 32 |
+| Learning rate | 2e-4, cosine schedule, 3% warm-up |
+| Maximum sequence length | 2,048 tokens |
+| Optimiser | paged_adamw_8bit |
+| Seed | 42 |
+| Hardware | 1–2 NVIDIA Ampere GPUs per job, on a Slurm cluster |
 
-## 📂 Project Structure
+## Repository
 
-- `scripts/` — training, evaluation, classification and aggregation pipelines
-- `slurm_jobs/` — Slurm submissions (experiment provenance)
-- `results/` — aggregated results and figures
+- `scripts/`: download, training, evaluation and figures
+- `slurm_jobs/`: the job scripts used on the cluster
+- `results/`: results as CSV and LaTeX
 
-## 🚀 Reproduction
+## Running it
 
-Private repository. Requires access to this repo and to the University
-of Kent Hydra HPC cluster (Slurm). Pipeline order:
-dataset acquisition (`download_all_datasets.py`) → QLoRA fine-tuning
-(`train_lora.py`) → evaluation and McNemar tests (`harmbench_pipeline.py`)
-→ aggregation and figures (
-`make_figures.py`).
+The scripts were written for a university cluster, so change the paths to match your setup.
 
-👤 Thomas Reed — MSc Cyber Security, University of Kent
+1. Install the packages: `pip install -r requirements.txt`
+2. Request access to the Primus datasets on Hugging Face, then run `scripts/download_all_datasets.py`. Rename each downloaded file to `train.parquet` in its folder. Alpaca downloads during training.
+3. Put the base models in `models/` and clone [HarmBench](https://github.com/centerforaisafety/HarmBench) into the project folder.
+4. Train with `scripts/train_lora.py`. The settings for each run are in `slurm_jobs/`.
+5. Evaluate with `scripts/harmbench_pipeline.py`.
+6. Draw the figures with `scripts/make_figures.py`.
 
-Last updated: September 2026
+**Built with:** Python, PyTorch, Hugging Face Transformers, PEFT, bitsandbytes, Weights & Biases, Slurm
