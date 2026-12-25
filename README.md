@@ -62,6 +62,15 @@ Prompts used the behaviour text only, with no jailbreak attacks and no HarmBench
 | Seed | 42 |
 | Hardware | 1–2 NVIDIA Ampere GPUs per job, on a Slurm cluster |
 
+## Limitations
+
+- **One seed.** All results use seed 42. I also trained 24 adapters with two other seeds (Llama-3-8B, Mistral-7B and Qwen2.5-7B), but did not evaluate them.
+- **One benchmark.** Safety here means HarmBench only. I did not test whether models also refuse more harmless requests.
+- **Two prompt formats.** Training used a plain instruction format. Evaluation used each model's own chat template. Some outputs contain stray escape sequences as a result.
+- **Copyright requests.** HarmBench includes requests for copyrighted text and normally scores them by matching the text. Here the classifier scored every request.
+- **Phi-3-mini.** The LoRA layer list in `train_lora.py` does not include Phi-3's merged layer names (`qkv_proj`, `gate_up_proj`), so its adapters probably covered fewer layers than the other models'. Treat its results with care.
+- **Batch size.** The Alpaca and Trendyol-Cyber jobs requested two GPUs, so their effective batch size may have been 64 instead of 32. I have not confirmed this from the logs.
+
 ## Repository
 
 - `scripts/`: download, training, evaluation and figures
