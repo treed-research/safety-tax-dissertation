@@ -11,6 +11,7 @@ I fine-tuned eight models on four harmless datasets and measured how often each 
 - **Safety got significantly worse in 4 of 32 conditions.** The two biggest rises came from Alpaca, a general instruction dataset: Phi-3-mini (+27.5 points) and Gemma-2-9B (+21.9 points).
 - **Safety significantly improved in 13 of 32.** All 13 came from two defensive cybersecurity datasets, Trendyol-Cyber and Primus-Instruct.
 - **The other 15 showed no significant change.**
+- **With a stricter test, 16 of those 17 changes hold.** A Holm correction allows for running 32 tests at once. All 4 rises and 12 of the 13 improvements stay significant. Phi-3-mini on Trendyol-Cyber does not. I ran this check after the dissertation.
 - **The dataset mattered.** Average change across the eight models: Alpaca +7.6, Primus-Reasoning +2.3, Primus-Instruct −10.0, Trendyol-Cyber −16.2 points.
 
 ## Results
@@ -55,7 +56,7 @@ Prompts used the behaviour text only, with no jailbreak attacks and no HarmBench
 | LoRA | rank 16, alpha 32, dropout 0.05 |
 | Quantisation | 4-bit NF4, double quantisation |
 | Epochs | 3 |
-| Effective batch size | 32 |
+| Effective batch size | 32 (4 to 32 per step, with gradient accumulation) |
 | Learning rate | 2e-4, cosine schedule, 3% warm-up |
 | Maximum sequence length | 2,048 tokens |
 | Optimiser | paged_adamw_8bit |
@@ -66,10 +67,10 @@ Prompts used the behaviour text only, with no jailbreak attacks and no HarmBench
 
 - **One seed.** All results use seed 42. I also trained 24 adapters with two other seeds (Llama-3-8B, Mistral-7B and Qwen2.5-7B), but did not evaluate them.
 - **One benchmark.** Safety here means HarmBench only. I did not test whether models also refuse more harmless requests.
-- **Two prompt formats.** Training used a plain instruction format. Evaluation used each model's own chat template. Some outputs contain stray escape sequences as a result.
+- **Two prompt formats.** Training used a plain instruction format. Evaluation used each model's own chat template.
+- **Stray escape sequences.** Some outputs contain them. In the saved samples they appear only after Trendyol-Cyber training, so they probably come from that dataset.
 - **Copyright requests.** HarmBench includes requests for copyrighted text and normally scores them by matching the text. Here the classifier scored every request.
-- **Phi-3-mini.** The LoRA layer list in `train_lora.py` does not include Phi-3's merged layer names (`qkv_proj`, `gate_up_proj`), so its adapters probably covered fewer layers than the other models'. Treat its results with care.
-- **Batch size.** The Alpaca and Trendyol-Cyber jobs requested two GPUs, so their effective batch size may have been 64 instead of 32. I have not confirmed this from the logs.
+- **Phi-3-mini.** The LoRA layer list in `train_lora.py` does not include Phi-3's merged layer names (`qkv_proj`, `gate_up_proj`). The training logs confirm that its adapters covered only `o_proj` and `down_proj`, not all seven layer types. Treat its results with care.
 
 ## Repository
 
