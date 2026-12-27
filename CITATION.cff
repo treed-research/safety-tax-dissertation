@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the dissertation."
+title: "Quantifying the Safety Tax"
+type: software
+authors:
+  - family-names: Reed
+    given-names: Thomas
+    orcid: "https://orcid.org/0009-0004-0850-0656"
+repository-code: "https://github.com/treed-research/safety-tax-dissertation"
+url: "https://thomasreed.me/research"
+preferred-citation:
+  type: thesis
+  title: "Quantifying the Safety Tax"
+  authors:
+    - family-names: Reed
+      given-names: Thomas
+      orcid: "https://orcid.org/0009-0004-0850-0656"
+  thesis-type: "MSc dissertation"
+  institution:
+    name: "University of Kent"
+  year: 2026
+  url: "https://thomasreed.me/research"
